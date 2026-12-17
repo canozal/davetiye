@@ -2067,6 +2067,21 @@ document.addEventListener('click', function (e) {
     sayfaYuk = window.innerHeight;
     if (!sayfaYuk) return;
     kartAraliginiAc();
+    // Kisa bolumler (Evleniyoruz) tam bir ekran boyu olsun: komsular gorunmesin.
+    var te = document.getElementById('tr-tamekran-css');
+    if (!te) { te = document.createElement('style'); te.id = 'tr-tamekran-css'; document.head.appendChild(te); }
+    te.textContent = '';
+    var mt = document.querySelector('#main [data-framer-name="Meet the..."]');
+    var s3 = mt && mt.parentElement && mt.parentElement.parentElement;
+    if (mt && s3) {
+      // Saran 'Section 3' sabit boylu: Evleniyoruz uzadiginda o da ayni kadar uzasin,
+      // yoksa alttaki Anilarimiz bolumu galerinin ustune biniyor.
+      var fark = Math.max(0, Math.ceil(sayfaYuk - mt.offsetHeight));
+      var s3sinif = [].filter.call(s3.classList, function (c) { return /^framer-[a-z0-9]+$/.test(c); }).pop();
+      if (fark > 0 && s3sinif) te.textContent =
+        '#main [data-framer-name="Meet the..."]{min-height:' + sayfaYuk + 'px !important;box-sizing:border-box !important}' +
+        '#main .' + s3sinif + '{height:' + (s3.offsetHeight + fark) + 'px !important}';
+    }
     sayfa = noktalar();
     if (sayfa.length < 2) return;
     carkiOlc();
