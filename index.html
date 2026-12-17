@@ -1998,12 +1998,23 @@ document.addEventListener('click', function (e) {
   // yavas surukleyen biri sayfayi hic cevirememis oluyordu. Burada 40px'i gecen
   // her kaydirma tam bir sayfa ilerletiyor - kaydirmayi devralmiyoruz, sadece
   // hedef sayfaya yonlendiriyoruz.
-  var dokBas = null, dokSayfa = 0;
+  var dokBas = null, dokBasX = 0, dokSayfa = 0;
+  window.__trDokunmaKilidi = true;
   window.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) { dokBas = null; return; }
     dokBas = e.touches[0].clientY;
-    dokSayfa = Math.round(window.scrollY / adim());
+    dokBasX = e.touches[0].clientX;
+    // gecis surerken yeni jest: hedef sayfadan devam et
+    dokSayfa = indeks >= 0 ? indeks : Math.round(window.scrollY / adim());
   }, { passive: true });
+
+  // Dikey surukleme: tarayicinin kendi kaydirmasini (ve ivmesini) durdur.
+  // Yoksa parmak kalkinca bizim gecisimizin ustune Safari bir sayfa daha kaydiriyor.
+  window.addEventListener('touchmove', function (e) {
+    if (dokBas === null || !sayfa.length || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    if (Math.abs(dokBas - t.clientY) >= Math.abs(dokBasX - t.clientX) && e.cancelable) e.preventDefault();
+  }, { passive: false });
 
   window.addEventListener('touchend', function (e) {
     if (dokBas === null) return;
@@ -2011,7 +2022,10 @@ document.addEventListener('click', function (e) {
     var fark = son ? (dokBas - son.clientY) : 0;
     dokBas = null;
     if (Math.abs(fark) < 40) return;          // dokunus/tiklama, kaydirma degil
+    var yatay = son ? Math.abs(dokBasX - son.clientX) : 0;
+    if (yatay > Math.abs(fark)) return;       // yatay hareket (galeri), sayfa degil
     var hedef = sinirla(dokSayfa + (fark > 0 ? 1 : -1));
+    if (hedef === indeks) return;
     gecis(hedef, false);                       // gorsel gecisi hemen baslat
     window.scrollTo({ top: hedef * adim(), behavior: 'auto' });
   }, { passive: true });
