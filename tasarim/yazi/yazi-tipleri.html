@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site yazı tipi seçenekleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500&family=Cormorant:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500&family=Lora:wght@400;500&family=Libre+Baskerville&family=Crimson+Pro:wght@400;500&family=Alegreya:wght@400;500&family=Spectral:wght@300;400&family=Marcellus&family=Inter:wght@400&family=Playfair+Display:wght@400;500&family=Cinzel:wght@400;500&family=Cinzel+Decorative:wght@400&family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:wght@400;500&family=Gilda+Display&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #061b25; color: #e8d696; font: 15px/1.4 system-ui, sans-serif; }
+  h1 { text-align: center; font-size: 19px; font-weight: 600; margin: 22px 12px 4px; }
+  h2 { text-align: center; font-size: 16px; font-weight: 500; margin: 30px 12px 4px; color: #f0dc9c; }
+  p.not { text-align: center; color: #9fb3bd; margin: 0 12px 14px; font-size: 13px; }
+  .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 0 16px 10px; max-width: 1240px; margin: auto; }
+  .kart { position: relative; padding: 46px 14px 40px; border-radius: 6px; overflow: hidden; text-align: center; color: rgb(232, 205, 122);
+    background: url("../../assets/SPr0bvMk9Lu3lQOpXzLoknBPaJo.png") center top / 100% auto, rgb(12, 60, 82); }
+  .no { position: absolute; top: 12px; left: 14px; font: 600 13px system-ui; color: #0b2330; background: #e2c470; border-radius: 12px; min-width: 24px; height: 24px; line-height: 24px; padding: 0 6px; }
+  .ad-tip { position: absolute; bottom: 12px; left: 0; right: 0; font: 12px system-ui; color: #b7c7cf; }
+  .govde1 { font-size: 22px; line-height: 1.45; }
+  .baslik { font-size: 58px; line-height: 1.02; margin: 18px 0 14px; }
+  .ve { font-size: 40px; line-height: 1; }
+  .govde2 { font-size: 19px; line-height: 1.45; }
+  .ara { height: 22px; }
+  .baslik2 { font-size: 40px; line-height: 1.1; }
+  .govde3 { font-size: 15px; line-height: 1.4; margin-top: 6px; }
+  .link { font-size: 16px; margin-top: 10px; text-decoration: underline; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+<h1>Site yazı tipi seçenekleri</h1>
+<p class="not">Zemin ve renk sitedeki gibi (yeni parlak altın). Numarayı söylemen yeterli; gövde için bir numara, başlık için bir harf.</p>
+
+<h2>1) Gövde yazısı (aile yazıları, tarih, yer, saat)</h2>
+<p class="not">Başlıklar burada şu anki gibi (Cormorant Upright); yalnızca küçük yazılar değişiyor.</p>
+<div class="izgara" id="govde"></div>
+
+<h2>2) Başlıklar (isimler, “Düğün Yemeği” gibi)</h2>
+<p class="not">Gövde yazısı burada Cormorant Garamond; yalnızca başlıklar değişiyor.</p>
+<div class="izgara" id="baslik"></div>
+
+<script>
+function kart(no, adi, govde, baslik) {
+  var g = 'font-family:' + govde[0] + ';font-weight:' + govde[1] + ';' + (govde[2] ? 'font-size:' + govde[2] + 'px;' : '');
+  var g2 = 'font-family:' + govde[0] + ';font-weight:' + govde[1] + ';';
+  var b = 'font-family:' + baslik[0] + ';font-weight:' + baslik[1] + ';' + (baslik[2] ? 'font-size:' + baslik[2] + 'px;' : '');
+  var b2 = 'font-family:' + baslik[0] + ';font-weight:' + baslik[1] + ';' + (baslik[2] ? 'font-size:' + Math.round(baslik[2] * .7) + 'px;' : '');
+  return '<div class="kart"><div class="no">' + no + '</div>' +
+    '<div class="govde1" style="' + g + '">Özel &amp; Şahin Aileleri<br>Bu en mutlu günümüzde<br>aramızda olmanız dileğiyle...</div>' +
+    '<div class="baslik" style="' + b + '">Can<div class="ve">&amp;</div>Cansu</div>' +
+    '<div class="govde2" style="' + g2 + '">14.08.2027 Cumartesi<br>Saat 16.00</div>' +
+    '<div class="ara"></div>' +
+    '<div class="baslik2" style="' + b2 + '">Düğün Yemeği</div>' +
+    '<div class="govde3" style="' + g2 + '">14 Ağustos 2027, Cumartesi<br>18.00\'den itibaren</div>' +
+    '<div class="link" style="' + g2 + '">Yol tarifi</div>' +
+    '<div class="ad-tip">' + adi + '</div></div>';
+}
+var SIMDIKI_BASLIK = ["'Cormorant Upright'", 400];
+var GOVDE = [
+  ['Şu anki (Cormorant Upright)', ["'Cormorant Upright'", 400]],
+  ['Cormorant Garamond', ["'Cormorant Garamond'", 500]],
+  ['EB Garamond', ["'EB Garamond'", 400, 20]],
+  ['Lora', ["'Lora'", 400, 19]],
+  ['Libre Baskerville', ["'Libre Baskerville'", 400, 17]],
+  ['Crimson Pro', ["'Crimson Pro'", 400, 21]],
+  ['Alegreya (masal kitabı)', ["'Alegreya'", 400, 20]],
+  ['Spectral', ["'Spectral'", 300, 19]],
+  ['Marcellus', ["'Marcellus'", 400, 19]],
+  ['IM Fell English (eski kitap)', ["'IM Fell English'", 400, 21]],
+  ['Inter (perdedeki gibi)', ["'Inter'", 400, 17]]
+];
+var GOVDE_SABIT = ["'Cormorant Garamond'", 500];
+var BASLIK = [
+  ['Şu anki (Cormorant Upright)', ["'Cormorant Upright'", 400]],
+  ['Cormorant Garamond', ["'Cormorant Garamond'", 500]],
+  ['Playfair Display', ["'Playfair Display'", 400, 52]],
+  ['Cinzel', ["'Cinzel'", 400, 46]],
+  ['Cinzel Decorative', ["'Cinzel Decorative'", 400, 44]],
+  ['Gilda Display', ["'Gilda Display'", 400, 54]],
+  ['Bodoni Moda', ["'Bodoni Moda'", 400, 52]],
+  ['Great Vibes (el yazısı)', ["'Great Vibes'", 400, 66]],
+  ['Pinyon Script (el yazısı)', ["'Pinyon Script'", 400, 56]]
+];
+document.getElementById('govde').innerHTML = GOVDE.map(function (x, i) { return kart(i + 1, x[0], x[1], SIMDIKI_BASLIK); }).join('');
+document.getElementById('baslik').innerHTML = BASLIK.map(function (x, i) { return kart(String.fromCharCode(65 + i), x[0], GOVDE_SABIT, x[1]); }).join('');
+</script>
+</body>
+</html>
